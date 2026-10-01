@@ -1,75 +1,59 @@
-# Discord Bot 🤖🔊
+# Discord voice keeper
 
-A 24/7 continuous-hosting Discord bot built with `discord.py` and `Flask`. It automatically connects to a designated voice channel upon startup and features an embedded web server for free-tier cloud deployment platform keep-alive pings (Render, Railway, Replit, UptimeRobot).
+A small Discord bot that stays in one voice channel and comes back when it is thrown out.
 
----
+**[Try it in your browser](https://nodenexus.github.io/DiscordBot/)**
 
-## ⚡ Features
+[![Discord voice keeper, shown in its browser demo](https://nodenexus.github.io/DiscordBot/preview.png)](https://nodenexus.github.io/DiscordBot/)
 
-- **Automated Voice Channel Join**: Automatically connects to a targeted Discord Voice Channel on startup with automatic reconnect support.
-- **Flask Keep-Alive Web Server**: Serves an HTTP endpoint (`/`) on port `10000` to satisfy cloud health check requirements and prevent deployment sleep mode.
-- **Asynchronous Task Management**: Utilizes `discord.py` async loops alongside Python threading for non-blocking HTTP and bot operation.
+## What it does
 
----
+- Joins the voice channel you choose and stays there, muted for incoming sound.
+- Looks every 30 seconds whether it is still in the right channel, and goes back if not.
+- Has three commands: `/join`, `/leave` and `/status`. Only people who manage channels can send it away.
+- Answers with its state on a small web address, so that a host can see whether it is alive.
+- Names every setting that is missing instead of stopping without a word.
 
-## 🛠️ Tech Stack
+## Run it
 
-- **Language**: Python 3.9+
-- **Bot Framework**: `discord.py` v2.x
-- **Web Framework**: Flask
-- **Concurrency**: `asyncio`, `threading`
-
----
-
-## ⚙️ Environment Variables & Configuration
-
-Configure the following parameters in `main.py` or via environment variables:
-
-| Variable / Parameter | Description |
-| :--- | :--- |
-| `TOKEN` | Discord Bot Token (set in system environment / `.env`) |
-| `GUILD_ID` | Discord Server (Guild) ID |
-| `VOICE_CHANNEL_ID` | Target Voice Channel ID to auto-connect |
-
----
-
-## 🚀 Setup & Deployment
-
-### Local Development
-
-1. **Clone the Repository**:
+1. Create an application in the [Discord Developer Portal](https://discord.com/developers/applications), add a bot, and copy its token. Invite it to your server with the scopes `bot` and `applications.commands` and the permission **Connect**.
+2. In Discord, switch on **Settings > Advanced > Developer Mode**. Right-click your server and the voice channel to copy their IDs.
+3. Get the code:
    ```bash
    git clone https://github.com/NodeNexus/DiscordBot.git
    cd DiscordBot
-   ```
-
-2. **Install Dependencies**:
-   ```bash
    pip install -r requirements.txt
    ```
-
-3. **Set Environment Variable & Run**:
+4. Set the three values and start it:
    ```bash
-   # On Linux/macOS
-   export TOKEN="your_bot_token_here"
-   python main.py
-
-   # On Windows (PowerShell)
-   $env:TOKEN="your_bot_token_here"
+   # Linux and macOS; in PowerShell write $env:TOKEN = "..." and so on
+   export TOKEN=... GUILD_ID=... VOICE_CHANNEL_ID=...
    python main.py
    ```
 
-### Deploying to Render / Railway / Replit
+## Settings
 
-1. Create a new Web Service on [Render](https://render.com/).
-2. Connect your GitHub repository `NodeNexus/DiscordBot`.
-3. Set the **Build Command**: `pip install -r requirements.txt`
-4. Set the **Start Command**: `python main.py`
-5. Add `TOKEN` under **Environment Variables**.
-6. Set up a free ping monitor (e.g., [UptimeRobot](https://uptimerobot.com/)) pointing to your Render app URL to keep it active 24/7.
+Environment variables:
 
----
+| Setting | Default | What it does |
+|---|---|---|
+| `TOKEN` | required | The secret of the bot. Never put it into Git. |
+| `GUILD_ID` | required | ID of your server. |
+| `VOICE_CHANNEL_ID` | required | ID of the voice channel. |
+| `PORT` | 10000 | Where the state can be read. 503 means that it is not connected to Discord. |
 
-## 📜 License
+## Tested
 
-This project is licensed under the [MIT License](LICENSE).
+8 tests for the settings, the rules and the status page, with stand-ins for Discord. This version was not connected to Discord itself.
+
+```bash
+pytest
+```
+
+## Good to know
+
+- It needs no access to messages and does not record or play sound.
+
+## Licence
+
+[MIT](LICENSE)
