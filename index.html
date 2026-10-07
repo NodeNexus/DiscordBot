@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord voice keeper by Vaishnav Balpande</title>
+<meta name="description" content="A small Discord bot that stays in one voice channel and comes back when it is thrown out.">
+<link rel="canonical" href="https://nodenexus.github.io/DiscordBot/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Discord voice keeper by Vaishnav Balpande">
+<meta property="og:description" content="A small Discord bot that stays in one voice channel and comes back when it is thrown out.">
+<meta property="og:url" content="https://nodenexus.github.io/DiscordBot/">
+<meta property="og:image" content="https://nodenexus.github.io/DiscordBot/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/DiscordBot">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Discord voice keeper</h1><p class="lead">A small Discord bot that stays in one voice channel and comes back when it is thrown out.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/DiscordBot">See the code</a><a class="pill" href="#build">Run it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div id="stage"></div></div>
+<div class="world"><h2>Try to get rid of it</h2><p class="about">A small copy of a Discord server. The bot follows the same rules as the real one.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Time runs 6 times faster here, so the check every 30 seconds comes every 5.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Joins the voice channel you choose and stays there, muted for incoming sound.</li><li>Looks every 30 seconds whether it is still in the right channel, and goes back if not.</li><li>Has three commands: <code>/join</code>, <code>/leave</code> and <code>/status</code>. Only people who manage channels can send it away.</li><li>Answers with its state on a small web address, so that a host can see whether it is alive.</li><li>Names every setting that is missing instead of stopping without a word.</li></ul></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Run it</h2></div>
+<div><ol class="steps"><li><div>Create an application in the <a href="https://discord.com/developers/applications">Discord Developer Portal</a>, add a bot, and copy its token. Invite it to your server with the scopes <code>bot</code> and <code>applications.commands</code> and the permission <strong>Connect</strong>.</div></li><li><div>In Discord, switch on <strong>Settings &gt; Advanced &gt; Developer Mode</strong>. Right-click your server and the voice channel to copy their IDs.</div></li><li><div><p>Get the code:</p>
+<pre tabindex="0"><code>git clone https://github.com/NodeNexus/DiscordBot.git
+cd DiscordBot
+pip install -r requirements.txt</code></pre>
+</div></li><li><div><p>Set the three values and start it:</p>
+<pre tabindex="0"><code># Linux and macOS; in PowerShell write $env:TOKEN = &quot;...&quot; and so on
+export TOKEN=... GUILD_ID=... VOICE_CHANNEL_ID=...
+python main.py</code></pre>
+</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>TOKEN</code></td><td role="cell">required</td><td role="cell">The secret of the bot. Never put it into Git.</td></tr><tr role="row"><td role="cell"><code>GUILD_ID</code></td><td role="cell">required</td><td role="cell">ID of your server.</td></tr><tr role="row"><td role="cell"><code>VOICE_CHANNEL_ID</code></td><td role="cell">required</td><td role="cell">ID of the voice channel.</td></tr><tr role="row"><td role="cell"><code>PORT</code></td><td role="cell">10000</td><td role="cell">Where the state can be read. 503 means that it is not connected to Discord.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>It needs no access to messages and does not record or play sound.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>8 tests for the settings, the rules and the status page, with stand-ins for Discord. This version was not connected to Discord itself.</p></div><pre tabindex="0"><code>pytest</code></pre></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../MachineLearningProjects/"><span>Next project</span><b>Machine learning practicals</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/discord.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
